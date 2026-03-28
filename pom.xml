@@ -110,6 +110,29 @@
             <version>3.27.0-GA</version>
             <scope>provided</scope>
         </dependency>
+        
+<!-- Source: https://mvnrepository.com/artifact/org.ow2.asm/asm -->
+<dependency>
+    <groupId>org.ow2.asm</groupId>
+    <artifactId>asm</artifactId>
+    <version>9.9.1</version>
+    <scope>provided</scope>
+</dependency>
+
+
+
+<!-- Source: https://mvnrepository.com/artifact/org.ow2.asm/asm-tree -->
+<dependency>
+    <groupId>org.ow2.asm</groupId>
+    <artifactId>asm-tree</artifactId>
+    <version>9.9.1</version>
+    <scope>provided</scope>
+</dependency>
+
+
+
+
+
         <dependency>
             <groupId>net.fabricmc</groupId>
             <artifactId>cfr</artifactId>
