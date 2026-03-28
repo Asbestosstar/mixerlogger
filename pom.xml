@@ -1,15 +1,39 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    
     <modelVersion>4.0.0</modelVersion>
+    
+    <!-- MixerLogger Project Coordinates -->
     <groupId>MixerLogger</groupId>
     <artifactId>MixerLogger</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    
+    <!-- Build Configuration -->
     <build>
         <plugins>
-<!-- other plugins omitted -->
+            <!-- Compiler Plugin (Java 8) -->
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <compilerArgs>
+                        <arg>-proc:none</arg>
+                        <arg>-Xlint:-options</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            
+            <!-- JAR Plugin with Main-Class Entry -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>2.4</version>
+                <version>3.4.2</version>
                 <configuration>
                     <archive>
                         <manifestEntries>
@@ -20,42 +44,176 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/x
             </plugin>
         </plugins>
     </build>
+    
+    <!-- Dependencies from CrashDetector -->
     <dependencies>
+        <!-- Core Libraries -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>31.1-jre</version>
+        </dependency>
+        
+        <!-- Minecraft/Modding Frameworks -->
         <dependency>
             <groupId>net.fabricmc</groupId>
             <artifactId>fabric-loader</artifactId>
             <version>0.15.7</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>cpw.mods</groupId>
             <artifactId>modlauncher</artifactId>
-            <version>10.0.8</version>
+            <version>11.0.5</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>cpw.mods</groupId>
+            <artifactId>modlauncher</artifactId>
+            <version>0.10.0</version>
+            <classifier>api</classifier>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>net.minecraftforge</groupId>
             <artifactId>forgespi</artifactId>
             <version>6.0.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.javassist</groupId>
-            <artifactId>javassist</artifactId>
-            <version>3.30.2-GA</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.spongepowered</groupId>
             <artifactId>mixin</artifactId>
             <version>0.8.5</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.neoforged.fancymodloader</groupId>
+            <artifactId>loader</artifactId>
+            <version>10.0.14</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <!-- Utilities & Tools -->
+        <dependency>
+            <groupId>cpw.mods</groupId>
+            <artifactId>grossjava9hacks</artifactId>
+            <version>1.3.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.javassist</groupId>
+            <artifactId>javassist</artifactId>
+            <version>3.27.0-GA</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.fabricmc</groupId>
+            <artifactId>cfr</artifactId>
+            <version>0.2.2</version>
+        </dependency>
+        
+        <!-- Configuration & Logging -->
+        <dependency>
+            <groupId>com.electronwill.night-config</groupId>
+            <artifactId>toml</artifactId>
+            <version>3.6.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.20.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss</groupId>
+            <artifactId>jboss-dmr</artifactId>
+            <version>1.6.1.Final</version>
+        </dependency>
+        
+        <!-- Custom/Internal Projects -->
+        <dependency>
+            <groupId>com.asbestosstar</groupId>
+            <artifactId>featurecreep-loader</artifactId>
+            <version>4.0pre19</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.kaolinmc</groupId>
+            <artifactId>tooling-api</artifactId>
+            <version>1.1.3-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mangorage</groupId>
+            <artifactId>mangomodloader-api</artifactId>
+            <version>1.1.3</version>
+        </dependency>
+        
+        <!-- Optional/Integration -->
+        <dependency>
+            <groupId>io.github.CDAGaming</groupId>
+            <artifactId>DiscordIPC</artifactId>
+            <version>0.10.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-glfw</artifactId>
+            <version>3.1.4</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-opengl</artifactId>
+            <version>3.1.4</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
+    
+    <!-- Repositories required for CrashDetector deps -->
     <repositories>
+        <repository>
+            <id>central</id>
+            <url>https://repo1.maven.org/maven2/</url>
+        </repository>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://www.jitpack.io</url>
+        </repository>
+        <repository>
+            <id>cursemaven</id>
+            <name>cursemaven</name>
+            <url>https://cursemaven.com</url>
+        </repository>
+        <repository>
+            <id>kaolinmc</id>
+            <name>kaolinmc</name>
+            <url>https://maven.kaolinmc.com/snapshots</url>
+        </repository>
+        <repository>
+            <id>mangorage</id>
+            <name>mangorage</name>
+            <url>https://maven.mangorage.org/releases/</url>
+        </repository>
         <repository>
             <id>velocity</id>
             <name>velocity</name>
-            <url>https://nexus.velocitypowered.com/repository/maven-public/</url>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>nf</id>
+            <name>nf</name>
+            <url>https://maven.neoforged.net/releases/</url>
         </repository>
     </repositories>
+    
+    <!-- Properties -->
     <properties>
-        <maven.compiler.target>1.8</maven.compiler.target>
         <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    
 </project>

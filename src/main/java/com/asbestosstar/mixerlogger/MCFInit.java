@@ -1,11 +1,11 @@
 package com.asbestosstar.mixerlogger;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
-import cpw.mods.modlauncher.api.ITransformer;
 import cpw.mods.modlauncher.api.IncompatibleEnvironmentException;
 
 public class MCFInit implements ITransformationService {
@@ -37,9 +37,9 @@ public class MCFInit implements ITransformationService {
 	}
 
 	@Override
-	public List<ITransformer> transformers() {
+	public List transformers() {
 		// TODO Auto-generated method stub
-		return List.of();
+		return new ArrayList();
 	}
 	
 }
